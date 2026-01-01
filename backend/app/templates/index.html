@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TC-LLM | Intelligent Test Case Generator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="logo">
+                <span class="logo-icon">✨</span>
+                <h1>TC-LLM</h1>
+            </div>
+            <p class="subtitle">AI 智能测试用例生成器</p>
+        </header>
+
+        <!-- Main Content -->
+        <main>
+            <!-- Upload Section -->
+            <section id="upload-section" class="card">
+                <div class="upload-area" id="drop-zone">
+                    <div class="upload-icon">📄</div>
+                    <h3>上传需求文档</h3>
+                    <p>拖拽 PDF, DOCX, 或 MD 文件到此处</p>
+                    <input type="file" id="file-input" hidden accept=".pdf,.docx,.md,.txt">
+                    <button class="btn btn-primary"
+                        onclick="document.getElementById('file-input').click()">浏览文件</button>
+                    <div id="file-info" class="file-info hidden">
+                        <span id="filename">filename.docx</span>
+                        <button id="remove-file" class="btn-icon">✕</button>
+                    </div>
+                </div>
+                <div class="actions">
+                    <button id="generate-btn" class="btn btn-gradient" disabled>
+                        <span>生成测试用例</span>
+                        <div class="spinner hidden" id="loading-spinner"></div>
+                    </button>
+                </div>
+                <!-- Progress Bar -->
+                <div id="progress-container" class="hidden" style="margin-top: 15px; width: 100%;">
+                    <div style="background-color: #f3f3f3; border-radius: 8px; overflow: hidden; height: 10px;">
+                        <div id="progress-bar"
+                            style="width: 0%; height: 100%; background: linear-gradient(90deg, #4facfe 0%, #00f2fe 100%); transition: width 0.3s ease;">
+                        </div>
+                    </div>
+                    <p id="progress-text" style="text-align: center; margin-top: 5px; color: #666; font-size: 0.9em;">
+                        准备中...</p>
+                </div>
+            </section>
+
+            <!-- Results Section -->
+            <section id="results-section" class="hidden">
+                <div class="section-header">
+                    <h2>生成的测试用例</h2>
+                    <div class="actions-toolbar">
+                        <button class="btn btn-secondary" id="export-csv">导出 CSV</button>
+                        <button class="btn btn-secondary" id="export-json">导出 JSON</button>
+                    </div>
+                </div>
+                <div class="table-container card">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th style="width: 80px;">ID</th>
+                                <th>标题</th>
+                                <th>前置条件</th>
+                                <th>测试步骤</th>
+                                <th>预期结果</th>
+                            </tr>
+                        </thead>
+                        <tbody id="test-case-body">
+                            <!-- Rows will be injected here -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>© 2024 TC-LLM 智能代理系统</p>
+        </footer>
+    </div>
+    <script src="/static/app.js"></script>
+</body>
+
+</html>

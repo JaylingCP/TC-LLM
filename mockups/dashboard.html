@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            height: 100vh;
+            background-color: #f0f2f5;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        .sidebar {
+            width: 240px;
+            background-color: #001529;
+            color: white;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .logo {
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            font-weight: bold;
+            background: #002140;
+        }
+
+        .menu {
+            flex: 1;
+            padding-top: 20px;
+        }
+
+        .menu-item {
+            padding: 15px 24px;
+            cursor: pointer;
+            color: rgba(255, 255, 255, 0.65);
+            display: flex;
+            align-items: center;
+        }
+
+        .menu-item.active {
+            background-color: #1890ff;
+            color: white;
+        }
+
+        .main {
+            flex: 1;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .header {
+            background: white;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 20px;
+            flex: 1;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05);
+        }
+
+        .chart-placeholder {
+            background: #f9f9f9;
+            border: 1px dashed #eee;
+            height: 300px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #aaa;
+            position: relative;
+        }
+
+        /* Simple CSS Bars for visual fake chart */
+        .bar-chart {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-around;
+            height: 200px;
+            width: 80%;
+        }
+
+        .bar {
+            width: 30px;
+            background: #1890ff;
+            border-radius: 4px 4px 0 0;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="sidebar">
+        <div class="logo">数据分析工具</div>
+        <div class="menu">
+            <div class="menu-item active">仪表盘</div>
+            <div class="menu-item">数据源导入</div>
+            <div class="menu-item">项目管理</div>
+        </div>
+    </div>
+    <div class="main">
+        <div class="header">
+            <span>仪表盘概览</span>
+            <input type="text" placeholder=" 🔍 搜索..." style="padding:8px; border:1px solid #ddd; border-radius:4px;">
+        </div>
+        <div class="grid">
+            <div class="card" style="grid-column: span 2;">
+                <h3 style="margin-top:0;">月度销售趋势</h3>
+                <div class="chart-placeholder">
+                    <!-- Fake Line Chart -->
+                    <svg width="600" height="200" viewBox="0 0 600 200">
+                        <polyline points="0,150 100,120 200,140 300,80 400,90 500,40 600,60" fill="none"
+                            stroke="#1890ff" stroke-width="3" />
+                        <circle cx="100" cy="120" r="4" fill="white" stroke="#1890ff" stroke-width="2" />
+                        <circle cx="300" cy="80" r="4" fill="white" stroke="#1890ff" stroke-width="2" />
+                        <circle cx="500" cy="40" r="4" fill="white" stroke="#1890ff" stroke-width="2" />
+                    </svg>
+                </div>
+            </div>
+            <div class="card">
+                <h3 style="margin-top:0;">产品分类占比</h3>
+                <div class="chart-placeholder">
+                    <svg width="200" height="200" viewBox="0 0 100 100">
+                        <circle cx="50" cy="50" r="40" stroke="#eee" stroke-width="20" fill="none" />
+                        <circle cx="50" cy="50" r="40" stroke="#1890ff" stroke-width="20" fill="none"
+                            stroke-dasharray="180 251" transform="rotate(-90 50 50)" />
+                        <text x="50" y="55" text-anchor="middle" font-size="12" fill="#333">70%</text>
+                    </svg>
+                </div>
+            </div>
+            <div class="card">
+                <h3 style="margin-top:0;">区域业绩</h3>
+                <div class="chart-placeholder">
+                    <div class="bar-chart">
+                        <div class="bar" style="height: 60%"></div>
+                        <div class="bar" style="height: 80%"></div>
+                        <div class="bar" style="height: 40%"></div>
+                        <div class="bar" style="height: 90%"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

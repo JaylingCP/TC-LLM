@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Import</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            height: 100vh;
+            background-color: #f0f2f5;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        .sidebar {
+            width: 240px;
+            background-color: #001529;
+            color: white;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .logo {
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            font-weight: bold;
+            background: #002140;
+        }
+
+        .menu {
+            flex: 1;
+            padding-top: 20px;
+        }
+
+        .menu-item {
+            padding: 15px 24px;
+            cursor: pointer;
+            color: rgba(255, 255, 255, 0.65);
+            display: flex;
+            align-items: center;
+        }
+
+        .menu-item.active {
+            background-color: #1890ff;
+            color: white;
+        }
+
+        .menu-item:hover:not(.active) {
+            color: white;
+        }
+
+        .main {
+            flex: 1;
+            padding: 20px;
+        }
+
+        .header {
+            background: white;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
+        }
+
+        .content {
+            background: white;
+            padding: 40px;
+            border-radius: 8px;
+            min-height: 400px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .upload-area {
+            border: 2px dashed #d9d9d9;
+            border-radius: 8px;
+            padding: 60px;
+            text-align: center;
+            width: 60%;
+            background: #fafafa;
+            cursor: pointer;
+            transition: border-color 0.3s;
+        }
+
+        .upload-area:hover {
+            border-color: #1890ff;
+        }
+
+        .icon {
+            font-size: 48px;
+            color: #1890ff;
+            margin-bottom: 20px;
+        }
+
+        .btn-db {
+            margin-top: 30px;
+            padding: 10px 20px;
+            border: 1px solid #d9d9d9;
+            background: white;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="sidebar">
+        <div class="logo">数据分析工具</div>
+        <div class="menu">
+            <div class="menu-item">仪表盘</div>
+            <div class="menu-item active">数据源导入</div>
+            <div class="menu-item">项目管理</div>
+            <div class="menu-item">系统设置</div>
+        </div>
+    </div>
+    <div class="main">
+        <div class="header">
+            <span>当前位置: 数据源导入</span>
+            <div style="display:flex; align-items:center;">
+                <div style="width:32px; height:32px; background:#ccc; border-radius:50%; margin-right:10px;"></div>
+                <span>管理员</span>
+            </div>
+        </div>
+        <div class="content">
+            <div class="upload-area">
+                <div class="icon">📄</div>
+                <h3 style="margin:0 0 10px 0;">点击或拖拽文件到此处上传</h3>
+                <p style="color:#999;">支持扩展名: .xlsx, .csv</p>
+            </div>
+            <button class="btn-db">🔌 连接数据库</button>
+        </div>
+    </div>
+</body>
+
+</html>
